@@ -4,6 +4,8 @@
 
 **315 entregas no prazo · 45 atrasadas · SLA realizado de 87,5%**
 
+![Página Cumprimento do prazo no Power BI com SLA de 87,5%, 45 entregas atrasadas e atraso médio de 87 minutos](docs/sla-power-bi.png)
+
 | Rota | Entregas | Atrasadas | No prazo | Atraso médio entre as atrasadas |
 | --- | ---: | ---: | ---: | ---: |
 | Interior | 120 | 21 | 82,5% | 82,0 min |
