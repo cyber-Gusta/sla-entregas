@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img">
+  <title>Percentual de entregas no prazo por rota</title>
+  <rect x="0" y="0" width="900" height="320" fill="#0A252A" />
+  <text font-size="32" font-family="Segoe UI, Arial, sans-serif" x="32" y="54" fill="white">Entregas no prazo por rota</text>
+  <text font-size="19" font-family="Segoe UI, Arial, sans-serif" x="32" y="90" fill="#C1B4EE">Outubro–dezembro de 2025  ·  Dados fictícios</text>
+  <text font-size="20" font-family="Segoe UI, Arial, sans-serif" x="32" y="154" fill="white">Interior</text>
+  <rect x="200" y="136" width="510" height="21" fill="#345154" />
+  <rect x="200" y="136" width="420.74999999999994" height="21" fill="#C1B4EE" />
+  <text font-size="20" font-family="Segoe UI, Arial, sans-serif" x="735" y="155" fill="white">82,5%</text>
+  <text font-size="20" font-family="Segoe UI, Arial, sans-serif" x="32" y="214" fill="white">Metropolitana</text>
+  <rect x="200" y="196" width="510" height="21" fill="#345154" />
+  <rect x="200" y="196" width="437.74999999999994" height="21" fill="#C1B4EE" />
+  <text font-size="20" font-family="Segoe UI, Arial, sans-serif" x="735" y="215" fill="white">85,8%</text>
+  <text font-size="20" font-family="Segoe UI, Arial, sans-serif" x="32" y="274" fill="white">Regional</text>
+  <rect x="200" y="256" width="510" height="21" fill="#345154" />
+  <rect x="200" y="256" width="480.25" height="21" fill="#C1B4EE" />
+  <text font-size="20" font-family="Segoe UI, Arial, sans-serif" x="735" y="275" fill="white">94,2%</text>
+  <rect x="683" y="120" width="3" height="160" fill="#C5F249" />
+  <text font-size="16" font-family="Segoe UI, Arial, sans-serif" x="628" y="305" fill="#C5F249">Meta 95%</text>
+</svg>

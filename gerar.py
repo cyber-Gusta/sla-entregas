@@ -1,5 +1,7 @@
 """Gera pedidos fictícios e apura o cumprimento do prazo por rota."""
+import base64
 import csv
+import json
 import random
 from collections import defaultdict
 from datetime import datetime, timedelta
@@ -44,6 +46,14 @@ def main():
         w = csv.DictWriter(f, fieldnames=rows[0])
         w.writeheader()
         w.writerows(rows)
+    # Incorpora a mesma base no projeto Power BI para a atualização funcionar offline.
+    caminho = PASTA / "SLA.SemanticModel" / "model.bim"
+    modelo_bi = json.loads(caminho.read_text(encoding="utf-8"))
+    fonte = modelo_bi["model"]["tables"][0]["partitions"][0]["source"]["expression"]
+    indice = next(i for i, linha in enumerate(fonte) if linha.strip().startswith("Conteudo ="))
+    conteudo = base64.b64encode((PASTA / "entregas.csv").read_bytes()).decode("ascii")
+    fonte[indice] = f'    Conteudo = "{conteudo}",'
+    caminho.write_text(json.dumps(modelo_bi, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     grupos = defaultdict(list)
     for r in rows:
         grupos[r["rota"]].append(r)
