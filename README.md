@@ -1,38 +1,25 @@
-# Rastreio de cargas e previsão de chegada
+# SLA de entregas
 
-Com quantos minutos de erro conseguimos prever a chegada de uma carga durante a viagem? Este estudo acompanha um veículo virtual entre origem e destino, registra posições e compara dois métodos de previsão. Todos os dados são gerados localmente por simulação.
+**Em quais rotas as entregas chegam depois do prazo prometido?** Estudo de logística com 360 pedidos fictícios expedidos entre outubro e dezembro de 2025. A meta do cenário é entregar pelo menos 95% dos pedidos no prazo.
 
-**[Abrir o arquivo do painel](index.html)** · **[Consultar a telemetria](telemetria.csv)**
+**315 entregas no prazo · 45 atrasadas · SLA realizado de 87,5%**
 
-Para interagir, baixe o projeto e abra `index.html` no navegador. Escolha uma viagem e mova o controle de posição para comparar a previsão com o tempo que o veículo ainda levou até o destino. O painel funciona offline.
+| Rota | Entregas | Atrasadas | No prazo | Atraso médio entre as atrasadas |
+| --- | ---: | ---: | ---: | ---: |
+| Interior | 120 | 21 | 82,5% | 82,0 min |
+| Metropolitana | 120 | 17 | 85,8% | 86,2 min |
+| Regional | 120 | 7 | 94,2% | 104,0 min |
 
-## Resultados
+A rota Interior concentra 21 das 45 quebras de prazo e seria a primeira a investigar para melhorar o indicador geral. Na Regional, os atrasos são menos frequentes, mas duram mais em média. Para atingir a meta com o mesmo volume, pelo menos 342 pedidos precisariam chegar no prazo, 27 a mais que o observado.
 
-| Método | Erro médio absoluto no teste |
-| --- | ---: |
-| Distância restante dividida pela velocidade média global do treino | 5,17 min |
-| Tempo restante médio aprendido para cada rota e marco no treino | 3,38 min |
+## Como o indicador funciona
 
-O histórico por posição reduziu o erro médio em 1,79 minuto nesta simulação. As velocidades típicas variam entre rotas e trechos, o que favorece o método por posição. Ele depende de viagens anteriores na mesma rota. Os resultados medem o comportamento do simulador e exigiriam validação com outra fonte para estimar desempenho em operação.
+Cada linha de [entregas.csv](entregas.csv) representa um pedido concluído, com rota, expedição, prazo prometido e horário de entrega. Os prazos são definidos na expedição. A simulação usa um único horário local e janelas em horas corridas.
 
-## Como reproduzir
+- **SLA realizado** é o percentual de pedidos entregues até o horário prometido, incluindo entregas exatamente no limite.
+- **Atraso médio** considera apenas os minutos excedentes dos pedidos atrasados.
+- **Diferença para a meta** é o SLA realizado menos 95%, em pontos percentuais.
 
-Na pasta do projeto, execute `python simular.py` com Python 3.9 ou superior. O script usa a biblioteca padrão, fixa a semente em 42, gera novamente o CSV e monta o painel a partir de `painel.template.html`.
+## Explorar e reproduzir
 
-## Desenho do experimento
-
-- Três rotas em um plano cartesiano inventado. Cada veículo percorre três trechos, com variação aleatória de velocidade e pausas ocasionais.
-- 90 viagens com 31 marcos cada. As primeiras 72 formam o treino e as últimas 18 formam o teste, com seis viagens de teste por rota.
-- A cada marco, o modelo consulta apenas a rota e a posição atual. O alvo observado é calculado depois da chegada. Cada viagem pertence integralmente a um único conjunto.
-- O erro médio absoluto é a média das diferenças absolutas entre previsão e observação nos 30 marcos anteriores à chegada de cada viagem de teste. Cada marco recebe o mesmo peso.
-
-## Colunas da telemetria
-
-| Campos | Significado |
-| --- | --- |
-| viagem, rota, marco | Identificador fictício, nome da rota e posição sequencial de 0 a 30 |
-| x_km, y_km | Coordenadas no plano simulado, em quilômetros |
-| percorrido_km, restante_km | Distâncias ao longo do trajeto |
-| decorrido_min, real_restante_min | Tempo desde a saída e tempo observado até a chegada |
-| amostra | Treino ou teste |
-| base_min, eta_min | Previsões de tempo restante da referência global e do modelo por posição, preenchidas no teste |
+Baixe o projeto e abra [index.html](index.html) no navegador para consultar o painel offline. Execute `python gerar.py` com Python 3.9 ou superior para reconstruir a base fictícia e o painel com a mesma semente. O projeto usa a biblioteca padrão e não exige credenciais.
